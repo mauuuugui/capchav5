@@ -1,1 +1,20 @@
 
+services:
+  - type: web
+    name: guess2earn-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: WEBAPP_ORIGIN
+        value: https://3369f01b.guess2earn-dashboard.pages.dev
+      - key: POINTS_PER_PESO
+        value: "40"
+      - key: MIN_WITHDRAW_PHP
+        value: "300"
+
